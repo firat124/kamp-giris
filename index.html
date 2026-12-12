@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kamp Giriş Onay Ekranı</title>
+  <title>Kamp Giriş Bilgileri</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #f3f5f7;
       margin: 0;
       padding: 18px;
@@ -22,6 +22,8 @@
     }
     h2 {
       margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 20px;
       text-align: center;
     }
     .satir {
@@ -29,32 +31,18 @@
       border-bottom: 1px solid #e5e7eb;
       font-size: 15px;
     }
+    .satir:last-child {
+      border-bottom: none;
+    }
     .etiket {
-      font-weight: bold;
+      font-weight: 700;
+      color: #374151;
       display: block;
       margin-bottom: 3px;
     }
-    button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #ffffff;
-      background: #16a34a;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .onay-kutusu {
-      display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: bold;
-      text-align: center;
+    .deger {
+      white-space: pre-line;
+      color: #111827;
     }
   </style>
 </head>
@@ -64,67 +52,59 @@
 
     <div class="satir">
       <span class="etiket">Rezervasyon Kodu</span>
-      <span id="kod">KMP-179432</span>
+      <span class="deger" id="kod">KMP-179432</span>
     </div>
 
     <div class="satir">
       <span class="etiket">Parsel</span>
-      <span id="parsel">Ç-02</span>
+      <span class="deger" id="parsel">Ç-02</span>
     </div>
 
     <div class="satir">
       <span class="etiket">Kişi Sayısı</span>
-      <span id="kisi">1 Kişi</span>
+      <span class="deger" id="kisi">1 Kişi</span>
     </div>
 
     <div class="satir">
       <span class="etiket">Giriş - Çıkış Tarihi</span>
-      <span id="tarih">01.06.2027 - 02.06.2027 (1 Gece)</span>
+      <span class="deger" id="tarih">01.06.2027 - 02.06.2027 (1 Gece)</span>
     </div>
 
     <div class="satir">
       <span class="etiket">Ödenen Tutar</span>
-      <span id="tutar">500 TL</span>
+      <span class="deger" id="tutar">500 TL</span>
     </div>
 
     <div class="satir">
       <span class="etiket">Misafir ve Araç Bilgileri</span>
-      <span id="bilgi">1. Kişi: Ahmet Yılmaz (Plaka: 20 ABC 123)</span>
+      <span class="deger" id="bilgi">1. Kişi: Ahmet Yılmaz (Plaka: 20 ABC 123)</span>
     </div>
-
-    <button id="btnOnayla" onclick="girisOnayla()">Girişi Onayla</button>
-    <div class="onay-kutusu" id="onayMesaji">Girişiniz onaylandı</div>
   </div>
 
   <script>
-      const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
 
-      if (params.get("kod")) {
-          document.getElementById("kod").innerText = params.get("kod");
-      }
-      if (params.get("parsel")) {
-          document.getElementById("parsel").innerText = params.get("parsel");
-      }
-      if (params.get("kisi")) {
-          document.getElementById("kisi").innerText = params.get("kisi") + " Kişi";
-      }
-      if (params.get("giris") && params.get("cikis")) {
-          const gece = params.get("gece");
-          document.getElementById("tarih").innerText =
-              params.get("giris") + " - " + params.get("cikis") + (gece ? " (" + gece + " Gece)" : "");
-      }
-      if (params.get("tutar")) {
-          document.getElementById("tutar").innerText = params.get("tutar") + " TL";
-      }
-      if (params.get("bilgi")) {
-          document.getElementById("bilgi").innerText = params.get("bilgi");
-      }
-
-      function girisOnayla() {
-          document.getElementById("btnOnayla").disabled = true;
-          document.getElementById("btnOnayla").innerText = "Onaylandı";
-          document.getElementById("onayMesaji").style.display = "block";
-      }
+    if (params.get("kod")) {
+      document.getElementById("kod").innerText = params.get("kod");
+    }
+    if (params.get("parsel")) {
+      document.getElementById("parsel").innerText = params.get("parsel");
+    }
+    if (params.get("kisi")) {
+      document.getElementById("kisi").innerText = params.get("kisi") + " Kişi";
+    }
+    if (params.get("giris") && params.get("cikis")) {
+      const gece = params.get("gece");
+      document.getElementById("tarih").innerText =
+        params.get("giris") + " - " + params.get("cikis") + (gece ? " (" + gece + " Gece)" : "");
+    }
+    if (params.get("tutar")) {
+      document.getElementById("tutar").innerText = params.get("tutar") + " TL";
+    }
+    if (params.get("bilgi")) {
+      document.getElementById("bilgi").innerText = params.get("bilgi");
+    }
   </script>
 </body>
+</html>
 </html>
